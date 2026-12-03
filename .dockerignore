@@ -1,0 +1,17 @@
+**/node_modules
+**/__pycache__
+**/dist
+**/salida
+data
+backups
+descargas
+docs
+docsrc
+web
+agente
+tests
+nodos
+cliente
+peer
+migracion
+.git

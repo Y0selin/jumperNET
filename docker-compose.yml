@@ -114,6 +114,8 @@ services:
       - ./data/caddy-config:/config
       # /bajares/*: los binarios del navegador que sirve el Caddyfile
       - ./descargas:/srv/bajares:ro
+      # /docs/*: la documentacion estatica del proyecto
+      - ./docsrc:/srv/docs:ro
     depends_on:
       - api
     networks: [red_jumper]
@@ -127,6 +129,9 @@ services:
     restart: unless-stopped
     environment:
       DB_PATH: /data/jumpernat.db
+      JWT_SECRET: ${JWT_SECRET}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://y0selin.github.io}
+      MAX_USUARIOS: ${MAX_USUARIOS:-200}
       INTERNAL_TOKEN: ${INTERNAL_TOKEN}
       # Fase 9: token de los nodos PERSONALES de usuarios (peers), separado del
       # interno para que un amigo no necesita conocer los secretos de sistemas
